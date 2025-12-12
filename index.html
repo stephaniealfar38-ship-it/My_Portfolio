@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stephanie Alfar - Portfolio</title>
+    <link rel="icon" type="image.png" href="img.png">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <canvas id="techCanvas"></canvas>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">&lt;SSA/&gt;</div>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home">
+            <div class="section-container">
+                <div class="home-content">
+                    <div class="profile-wrapper">
+                        <div class="profile-ring"></div>
+                        <div class="profile-glow"></div>
+                        <img src="img.png" alt="Stephanie Alfar" class="profile-photo">
+                    </div>
+                    <div class="text-content">
+                        <p class="greeting">console.log("Hello, World!");</p>
+                        <h1 class="main-title">Stephanie Alfar</h1>
+                        <p class="subtitle">BSIS Student & Aspiring Developer</p>
+                        <p class="description">
+                            Passionate about technology and innovation, transforming ideas into digital solutions. 
+                            Currently mastering Information Systems with a focus on creating meaningful experiences.
+                        </p>
+                        <div class="cta-buttons">
+                            <button class="btn btn-primary" id="downloadCV">📄 Download CV</button>
+                            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="section-container">
+                <h2 class="section-title">About</h2>
+                <p class="section-subtitle">Learn more about my journey</p>
+                <div class="about-grid">
+                    <div class="about-card" onclick="openModal('educationModal')">
+                        <div class="about-icon">🎓</div>
+                        <h3>Education</h3>
+                    </div>
+                    <div class="about-card" onclick="openModal('passionModal')">
+                        <div class="about-icon">💻</div>
+                        <h3>Passion</h3>
+                    </div>
+                    <div class="about-card" onclick="openModal('leadershipModal')">
+                        <div class="about-icon">🌟</div>
+                        <h3>Leadership</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Modal -->
+            <div id="educationModal" class="modal" onclick="closeModalOnBackdrop(event, 'educationModal')">
+                <div class="modal-content">
+                    <button class="close-btn" onclick="closeModal('educationModal')">&times;</button>
+                    <div class="modal-header">
+                        <div class="modal-icon">🎓</div>
+                        <h3 class="modal-title">Education</h3>
+                    </div>
+                    <ul class="modal-list">
+                        <li>
+                            <strong>Degree:</strong>
+                            Bachelor of Science in Information Systems
+                        </li>
+                        <li>
+                            <strong>Institution:</strong>
+                            Inabanga College of Arts and Sciences
+                        </li>
+                        <li>
+                            <strong>Current Status:</strong>
+                            3rd Year Student
+                        </li>
+                        <li>
+                            <strong>Expected Graduation:</strong>
+                            2027
+                        </li>
+                        <li>
+                            <strong>Focus Areas:</strong>
+                            Database Management, Web Development, System Analysis & Design
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Passion Modal -->
+            <div id="passionModal" class="modal" onclick="closeModalOnBackdrop(event, 'passionModal')">
+                <div class="modal-content">
+                    <button class="close-btn" onclick="closeModal('passionModal')">&times;</button>
+                    <div class="modal-header">
+                        <div class="modal-icon">💻</div>
+                        <h3 class="modal-title">Passion</h3>
+                    </div>
+                    <ul class="modal-list">
+                        <li>
+                            <strong>Technology Exploration:</strong>
+                            Constantly learning new programming languages, frameworks, and tools to stay ahead in the tech industry
+                        </li>
+                        <li>
+                            <strong>Reading:</strong>
+                            Passionate about reading tech blogs, books on personal development, and staying updated with industry trends
+                        </li>
+                        <li>
+                            <strong>Nature & Sunsets:</strong>
+                            Finding peace and inspiration through nature, especially sunset watching for mental clarity
+                        </li>
+                        <li>
+                            <strong>Continuous Learning:</strong>
+                            Always seeking opportunities to grow, whether through online courses, workshops, or hands-on projects
+                        </li>
+                        <li>
+                            <strong>Problem Solving:</strong>
+                            Enjoy tackling complex challenges and finding innovative solutions through code
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Leadership Modal -->
+            <div id="leadershipModal" class="modal" onclick="closeModalOnBackdrop(event, 'leadershipModal')">
+                <div class="modal-content">
+                    <button class="close-btn" onclick="closeModal('leadershipModal')">&times;</button>
+                    <div class="modal-header">
+                        <div class="modal-icon">🌟</div>
+                        <h3 class="modal-title">Leadership</h3>
+                    </div>
+                    <ul class="modal-list">
+                        <li>
+                            <strong>Previous Position:</strong>
+                            Vice President of Peer Facilitator Circle <br>
+                            Treasurer of PFC yr: 2025-2026 <br>
+                            Leader of Project System Development
+                        </li>
+                        <li>
+                            <strong>Responsibilities:</strong>
+                            Leading initiatives to enhance academic excellence and foster collaborative learning environment
+                        </li>
+                        <li>
+                            <strong>Team Management:</strong>
+                            Coordinating with peer facilitators to support students in their academic journey
+                        </li>
+                        <li>
+                            <strong>Program Development:</strong>
+                            Creating and implementing tutoring programs and study sessions for fellow students
+                        </li>
+                        <li>
+                            <strong>Community Building:</strong>
+                            Organizing events and activities that promote academic success and student engagement
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="section-container">
+                <h2 class="section-title">Skills</h2>
+                <p class="section-subtitle">My technical toolkit</p>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3>HTML</h3>
+                        <p class="skill-level">Advanced</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🎨</div>
+                        <h3>CSS</h3>
+                        <p class="skill-level">Advanced</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🐘</div>
+                        <h3>PHP</h3>
+                        <p class="skill-level">Intermediate</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🗄️</div>
+                        <h3>MySQL</h3>
+                        <p class="skill-level">Intermediate</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🐍</div>
+                        <h3>Python</h3>
+                        <p class="skill-level">Beginner</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="section-container">
+                <h2 class="section-title">Projects</h2>
+                <p class="section-subtitle">Featured work</p>
+                
+                <div class="projects-wrapper">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">💻</div>
+                        <div>
+                            <h3 class="project-title">ICAS Online Directory System</h3>
+                            <p>A centralized information system for managing school personnel data. Streamlines operations and improves accessibility across the institution.</p>
+                        </div>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">Bootstrap</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">XAMPP</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🔐</div>
+                        <div>
+                            <h3 class="project-title">Smart Door Lock System</h3>
+                            <p>An IoT-based security system built with Arduino that provides automated door locking and unlocking capabilities with enhanced security features.</p>
+                        </div>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">IoT</span>
+                        <span class="tech-tag">C++</span>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+        
+        <style>
+        .projects-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 30px; /* Adjust this value for more or less space */
+        }
+        </style>
+
+        <section id="achievements">
+            <div class="section-container">
+                <h2 class="section-title">Achievements</h2>
+                <p class="section-subtitle">Milestones & recognitions</p>
+                <div class="achievements-list">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🏆</div>
+                        <div>
+                            <h4>Leadership Training Program</h4>
+                            <p>Completed comprehensive leadership development program</p>
+                        </div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">⚙️</div>
+                        <div>
+                            <h4>Arduino Workshop 2024</h4>
+                            <p>Participated in Arduino Workshop for INBCAS Information Systems Students</p>
+                        </div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">👥</div>
+                        <div>
+                            <h4>Vice President - Peer Facilitator Circle</h4>
+                            <p>Leading peer facilitators at INBCAS (2024-2025)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resume">
+            <div class="section-container">
+                <h2 class="section-title">Resume</h2>
+                <p class="section-subtitle">Professional qualifications</p>
+                <div class="resume-content">
+                    <div class="resume-section">
+                        <h3>🎓 Education</h3>
+                        <div class="resume-item">
+                            <h4>Bachelor of Science in Information Systems</h4>
+                            <p class="resume-date">2022 - 2027</p>
+                            <p class="resume-institution">Inabanga College of Arts and Sciences</p>
+                            <p>Currently in 3rd year, focusing on software development, database management, and systems analysis.</p>
+                        </div>
+                    </div>
+
+                    <div class="resume-section">
+                        <h3>💼 Experience</h3>
+                        <div class="resume-item">
+                            <h4>Vice President</h4>
+                            <p class="resume-date">2024 - 2025</p>
+                            <p class="resume-institution">Peer Facilitator Circle of INBCAS</p>
+                            <p>Leading student initiatives and facilitating peer learning programs.</p>
+                        </div>
+                    </div>
+
+                    <div class="resume-section">
+                        <h3>⚡ Skills</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">PHP</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Bootstrap</span>
+                            <span class="skill-tag">XAMPP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="section-container">
+                <h2 class="section-title">Contact</h2>
+                <p class="section-subtitle">Let's connect!</p>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <h3>Email</h3>
+                        <p>stephaniealfar38@gmail.com</p>
+                        <a href="mailto:stephaniealfar38@gmail.com">Send Email</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📱</div>
+                        <h3>Phone</h3>
+                        <p>09945243127</p>
+                        <a href="tel:09945243127">Call Me</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📘</div>
+                        <h3>Facebook</h3>
+                        <p>Stephanie Sator</p>
+                        <a href="https://www.facebook.com/xiixii.xixi" target="_blank">Visit Profile</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📷</div>
+                        <h3>Instagram</h3>
+                        <p>@vstephescope</p>
+                        <a href="https://www.instagram.com/vstephescope" target="_blank">Follow Me</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
